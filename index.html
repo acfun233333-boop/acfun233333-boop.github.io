@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZACH · 项目汇总入口</title>
+  <meta name="description" content="个人近期项目与工具统一入口 — 聚合线上站点与本机工作台，支持卡片管理、拖拽排序与配置导入导出。" />
+  <script>
+    // Avoid theme flash before CSS paints
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var queryTheme = params.get('theme');
+        var saved = localStorage.getItem('zach_hub_theme_v1');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme =
+          queryTheme === 'dark' || queryTheme === 'light'
+            ? queryTheme
+            : saved === 'dark' || saved === 'light'
+              ? saved
+              : prefersDark
+                ? 'dark'
+                : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="8.5" height="8.5" rx="2.5" fill="currentColor" opacity="0.95"/>
+            <rect x="13" y="2.5" width="8.5" height="5.5" rx="2.2" fill="currentColor" opacity="0.55"/>
+            <rect x="2.5" y="13" width="8.5" height="8.5" rx="2.5" fill="currentColor" opacity="0.55"/>
+            <rect x="13" y="10" width="8.5" height="11.5" rx="2.5" fill="currentColor" opacity="0.95"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 id="hubTitle">我的项目入口</h1>
+            <span class="status-counter" id="statsBadge">5 个入口</span>
+          </div>
+          <p class="brand-subtitle">近期作品、线上应用与本机工作台的统一导航台</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="搜索名称、标签或地址..."
+            autocomplete="off"
+            aria-label="搜索项目"
+          />
+          <kbd class="kbd-hint" title="按 / 聚焦搜索">/</kbd>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="addCardBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>新增入口</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="dataModalBtn" title="导入 / 导出 JSON 配置">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label-md">备份</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="切换浅色/深色模式" title="切换浅色 / 深色主题">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter & Toolbar -->
+    <section class="toolbar" aria-label="分类筛选与操作">
+      <div class="filter-pills" id="categoryPills" role="tablist" aria-label="项目分类"></div>
+      <div class="toolbar-meta">
+        <span class="drag-hint" id="dragHint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="6" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="6" r="1.2" fill="currentColor"></circle>
+            <circle cx="9" cy="12" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="12" r="1.2" fill="currentColor"></circle>
+            <circle cx="9" cy="18" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="18" r="1.2" fill="currentColor"></circle>
+          </svg>
+          <span>拖动卡片可自由排序</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Bento Grid -->
+    <main>
+      <div class="bento-grid" id="bentoGrid" aria-live="polite"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </div>
+        <h2 id="emptyTitle">没有匹配的入口</h2>
+        <p id="emptyDesc">换个关键词试试，或者直接新增一张卡片。</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-ghost" id="clearFilterBtn">清除筛选</button>
+          <button type="button" class="btn btn-primary" id="emptyAddBtn">新增入口</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span>数据自动保存在本地浏览器（localStorage）</span>
+        <span class="dot-sep">·</span>
+        <span>支持 JSON 导入导出跨设备同步</span>
+      </div>
+      <div class="footer-right">
+        <kbd>/</kbd> 搜索
+        <span class="dot-sep">·</span>
+        <kbd>N</kbd> 新增
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add / Edit Card Modal -->
+  <div class="modal-backdrop hidden" id="cardModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="cardModalTitle">新增入口</h2>
+          <p class="modal-subtitle">填写项目链接与展示信息，保存后立即生效</p>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="closeCardModalBtn" aria-label="关闭弹窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="cardForm" class="modal-form">
+        <input type="hidden" id="fieldId" />
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="fieldTitle">项目名称 <span class="required">*</span></label>
+            <input type="text" id="fieldTitle" required maxlength="48" placeholder="例如：Information Feeds" />
+          </div>
+          <div class="form-field">
+            <label for="fieldCategory">分类</label>
+            <input type="text" id="fieldCategory" list="categorySuggestions" maxlength="20" placeholder="例如：投资与量化" />
+            <datalist id="categorySuggestions"></datalist>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="fieldUrl">访问地址 URL <span class="required">*</span></label>
+          <input type="text" inputmode="url" id="fieldUrl" required placeholder="https://... 或 http://127.0.0.1:5001/" />
+        </div>
+
+        <div class="form-field">
+          <label for="fieldDesc">一句话简介</label>
+          <textarea id="fieldDesc" rows="2" maxlength="140" placeholder="简短描述这个项目是做什么的..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="fieldEnv">运行环境</label>
+            <select id="fieldEnv">
+              <option value="online">线上站点（GitHub Pages / 公网）</option>
+              <option value="local">本机服务（127.0.0.1 / localhost）</option>
+              <option value="tool">工具 / 仓库 / 文档</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fieldSize">Bento 卡片宽度</label>
+            <select id="fieldSize">
+              <option value="normal">标准卡片（1/3 宽）</option>
+              <option value="wide">宽幅重点卡（1/2 宽）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="fieldTags">标签（用空格或逗号分隔，最多 4 个）</label>
+          <input type="text" id="fieldTags" placeholder="例如：AI 信息流 日报" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>主题强调色</label>
+            <div class="swatch-picker" id="accentPicker" role="radiogroup" aria-label="选择强调色"></div>
+          </div>
+          <div class="form-field">
+            <label>图标</label>
+            <div class="icon-picker" id="iconPicker" role="radiogroup" aria-label="选择图标"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-ghost hidden" id="deleteInModalBtn">删除此卡片</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" id="cancelCardModalBtn">取消</button>
+            <button type="submit" class="btn btn-primary" id="saveCardBtn">保存卡片</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import / Export Backup Modal -->
+  <div class="modal-backdrop hidden" id="dataModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="dataModalTitle">配置备份与迁移</h2>
+          <p class="modal-subtitle">导出 JSON 备份，或导入已有配置到当前浏览器</p>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="closeDataModalBtn" aria-label="关闭弹窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="backup-stack">
+        <div class="backup-block">
+          <div class="backup-block-copy">
+            <h3>导出当前配置</h3>
+            <p>下载 JSON 文件，或复制 JSON 以便同步到其他电脑 / GitHub 源码中。</p>
+          </div>
+          <div class="backup-actions">
+            <button type="button" class="btn btn-primary" id="exportJsonBtn">下载 JSON</button>
+            <button type="button" class="btn btn-ghost" id="copyJsonBtn">复制 JSON</button>
+          </div>
+        </div>
+
+        <div class="backup-block">
+          <div class="backup-block-copy">
+            <h3>导入 JSON 配置</h3>
+            <p>选择之前导出的 <code>.json</code> 文件，可选择覆盖当前列表或追加合并。</p>
+          </div>
+          <div class="import-mode-row">
+            <label class="radio-pill">
+              <input type="radio" name="importMode" value="replace" checked />
+              <span>覆盖当前列表</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="importMode" value="merge" />
+              <span>追加去重合并</span>
+            </label>
+          </div>
+          <div class="backup-actions">
+            <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+            <button type="button" class="btn btn-ghost" id="triggerImportBtn">选择 JSON 文件导入</button>
+          </div>
+        </div>
+
+        <div class="backup-block backup-block-danger">
+          <div class="backup-block-copy">
+            <h3>重置为默认列表</h3>
+            <p>恢复初始内置的 5 个项目卡片（不会影响你已下载的 JSON 备份）。</p>
+          </div>
+          <div class="backup-actions">
+            <button type="button" class="btn btn-danger-ghost" id="resetDefaultBtn">恢复默认 5 个入口</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
