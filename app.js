@@ -3,6 +3,7 @@
 
   const STORAGE_KEY = 'zach_hub_projects_v1';
   const THEME_KEY = 'zach_hub_theme_v1';
+  const SYNCED_DEFAULTS_KEY = 'zach_hub_synced_defaults_v1';
 
   const ACCENT_PRESETS = [
     { name: '珊瑚橙', hex: '#ea580c' },
@@ -23,10 +24,25 @@
     film: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg>',
     terminal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
     globe: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
-    layers: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+    layers: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    calendar: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>',
+    smartphone: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="20" x="6" y="2" rx="2"/><path d="M10 18h4"/><path d="M9 6h6"/></svg>',
+    pen: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
   };
 
   const DEFAULT_PROJECTS = [
+    {
+      id: 'proj-daily-showcase',
+      title: '每日成果展厅',
+      url: 'https://acfun233333-boop.github.io/daily-showcase-2026-12/',
+      description: '每日具体成果与在途主线实录工作台，09:00—24:00 每小时自动同步最新交付。',
+      category: '成果展示',
+      env: 'online',
+      size: 'wide',
+      accent: '#0284c7',
+      icon: 'calendar',
+      tags: ['每日交付', '每小时同步', 'GitHub Pages']
+    },
     {
       id: 'proj-info-feeds',
       title: 'Information Feeds',
@@ -46,34 +62,46 @@
       description: '行情择时、战法优选与本地数据调度终端，需先在本机启动 5001 端口服务。',
       category: '投资与量化',
       env: 'local',
-      size: 'wide',
+      size: 'normal',
       accent: '#059669',
       icon: 'chart',
       tags: ['行情择时', '战法优选', '本机 5001']
     },
     {
-      id: 'proj-weekly-showcase',
-      title: '一周成果展厅',
-      url: 'https://acfun233333-boop.github.io/weekly-showcase-2026-12/',
-      description: '12.04—12.11 阶段性复盘展厅，记录从「用 AI 干活」到「替团队造系统」的实践。',
-      category: '成果展示',
-      env: 'online',
-      size: 'normal',
-      accent: '#4f46e5',
-      icon: 'sparkles',
-      tags: ['成果复盘', 'AI 系统']
-    },
-    {
       id: 'proj-etf-tracker',
       title: '汪汪队 ETF 跟踪器',
       url: 'https://acfun233333-boop.github.io/etf-turnover-tracker/',
-      description: '今日国家队上班了吗 — 宽基 ETF 成交额变化与资金异动实时追踪看板。',
+      description: '直连上交所/深交所官方每日份额 — 宽基 ETF 成交额与资金异动自动追踪看板。',
       category: '投资与量化',
       env: 'online',
       size: 'normal',
       accent: '#d97706',
       icon: 'radar',
       tags: ['ETF', '资金追踪']
+    },
+    {
+      id: 'proj-safezone-studio',
+      title: 'SafeZone Studio',
+      url: 'https://acfun233333-boop.github.io/safezone-studio/',
+      description: '9:16 竖屏安全区实时检测工具，覆盖 TikTok、TikTok Shop、Reels 与 Shorts UI 叠层。',
+      category: '效率工具',
+      env: 'online',
+      size: 'normal',
+      accent: '#e11d48',
+      icon: 'smartphone',
+      tags: ['9:16 安全区', 'TikTok', '纯本地处理']
+    },
+    {
+      id: 'proj-script-studio',
+      title: '脚本创作工作室',
+      url: 'http://127.0.0.1:5088/',
+      description: 'Skill 节点蓝图与抖音脚本创作本地工作台，需先在本机启动 5088 端口服务。',
+      category: 'AI 创作',
+      env: 'local',
+      size: 'normal',
+      accent: '#475569',
+      icon: 'pen',
+      tags: ['脚本工作台', '蓝图编排', '本机 5088']
     },
     {
       id: 'proj-aigc-film',
@@ -86,6 +114,18 @@
       accent: '#9333ea',
       icon: 'film',
       tags: ['AI 影视', '流水线']
+    },
+    {
+      id: 'proj-weekly-showcase',
+      title: '一周成果展厅',
+      url: 'https://acfun233333-boop.github.io/weekly-showcase-2026-12/',
+      description: '12.04—12.11 阶段性复盘展厅，记录从「用 AI 干活」到「替团队造系统」的实践。',
+      category: '成果展示',
+      env: 'online',
+      size: 'normal',
+      accent: '#4f46e5',
+      icon: 'sparkles',
+      tags: ['成果复盘', 'AI 系统']
     }
   ];
 
@@ -228,14 +268,61 @@
     };
   }
 
+  function getSyncedDefaultIds() {
+    try {
+      const raw = localStorage.getItem(SYNCED_DEFAULTS_KEY);
+      if (!raw) return new Set();
+      const parsed = JSON.parse(raw);
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function markAllDefaultsSynced() {
+    try {
+      const ids = DEFAULT_PROJECTS.map((item) => item.id);
+      localStorage.setItem(SYNCED_DEFAULTS_KEY, JSON.stringify(ids));
+    } catch {
+      // ignore
+    }
+  }
+
   function loadProjects() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return cloneDefaults();
+      if (!saved) {
+        markAllDefaultsSynced();
+        return cloneDefaults();
+      }
       const parsed = JSON.parse(saved);
       const list = Array.isArray(parsed) ? parsed : parsed?.items;
-      if (!Array.isArray(list)) return cloneDefaults();
+      if (!Array.isArray(list)) {
+        markAllDefaultsSynced();
+        return cloneDefaults();
+      }
       const cleaned = list.map(sanitizeProject).filter(Boolean);
+      const syncedIds = getSyncedDefaultIds();
+      const existingIds = new Set(cleaned.map((p) => p.id));
+      const existingUrls = new Set(cleaned.map((p) => p.url));
+
+      // Auto-merge newly added built-in defaults without resurrecting cards the user explicitly deleted
+      const unseenDefaults = DEFAULT_PROJECTS.filter(
+        (d) => !syncedIds.has(d.id) && !existingIds.has(d.id) && !existingUrls.has(d.url)
+      ).map((d) => ({ ...d, tags: [...d.tags] }));
+
+      if (unseenDefaults.length > 0) {
+        const merged = [...unseenDefaults, ...cleaned];
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // ignore
+        }
+        markAllDefaultsSynced();
+        return merged;
+      }
+
+      markAllDefaultsSynced();
       return cleaned;
     } catch {
       return cloneDefaults();
@@ -903,12 +990,14 @@
     });
 
     dom.resetDefaultBtn.addEventListener('click', () => {
-      if (!window.confirm('确定恢复为默认的 5 个项目入口吗？当前未导出的修改将会被覆盖。')) return;
+      const count = DEFAULT_PROJECTS.length;
+      if (!window.confirm(`确定恢复为默认的 ${count} 个项目入口吗？当前未导出的修改将会被覆盖。`)) return;
       projects = cloneDefaults();
+      markAllDefaultsSynced();
       saveProjects();
       closeDataModal();
       renderAll();
-      showToast('已恢复默认 5 个项目入口');
+      showToast(`已恢复默认 ${count} 个项目入口`);
     });
 
     // Search

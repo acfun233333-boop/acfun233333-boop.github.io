@@ -2,13 +2,16 @@
 
 一个纯静态、零依赖的现代 Bento 风格个人项目导航页，用于统一收录近期做的线上站点与本机工作台。
 
-## 首批已收录入口
+## 已收录入口（8 个）
 
-1. **Information Feeds** — `https://acfun233333-boop.github.io/info-feeds/`
-2. **大富翁 · 本地工作台** — `http://127.0.0.1:5001/`
-3. **一周成果展厅** — `https://acfun233333-boop.github.io/weekly-showcase-2026-12/`
+1. **每日成果展厅** — `https://acfun233333-boop.github.io/daily-showcase-2026-12/`
+2. **Information Feeds** — `https://acfun233333-boop.github.io/info-feeds/`
+3. **大富翁 · 本地工作台** — `http://127.0.0.1:5001/`
 4. **汪汪队 ETF 跟踪器** — `https://acfun233333-boop.github.io/etf-turnover-tracker/`
-5. **AIGC Film Studio** — `https://acfun233333-boop.github.io/aigc-film-studio/`
+5. **SafeZone Studio** — `https://acfun233333-boop.github.io/safezone-studio/`
+6. **脚本创作工作室** — `http://127.0.0.1:5088/`
+7. **AIGC Film Studio** — `https://acfun233333-boop.github.io/aigc-film-studio/`
+8. **一周成果展厅** — `https://acfun233333-boop.github.io/weekly-showcase-2026-12/`
 
 ## 主要功能
 
