@@ -30,30 +30,40 @@
     pen: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
   };
 
+  const LEGACY_URL_MIGRATIONS = {
+    'https://acfun233333-boop.github.io/daily-showcase-2026-12/': 'https://daily-showcase-2026-12.poki-e4729b17.workers.dev/',
+    'https://acfun233333-boop.github.io/info-feeds/': 'https://info-feeds.poki-e4729b17.workers.dev/',
+    'https://acfun233333-boop.github.io/etf-turnover-tracker/': 'https://etf-turnover-tracker.poki-e4729b17.workers.dev/',
+    'https://acfun233333-boop.github.io/safezone-studio/': 'https://safezone-studio.poki-e4729b17.workers.dev/',
+    'https://acfun233333-boop.github.io/aigc-film-studio/': 'https://aigc-film-studio.poki-e4729b17.workers.dev/',
+    'https://acfun233333-boop.github.io/weekly-showcase-2026-12/': 'https://weekly-showcase-2026-12.poki-e4729b17.workers.dev/',
+    'https://acfun233333-boop.github.io/snowman-smash/': 'https://snowman-smash.poki-e4729b17.workers.dev/'
+  };
+
   const DEFAULT_PROJECTS = [
     {
       id: 'proj-daily-showcase',
       title: '每日成果展厅',
-      url: 'https://acfun233333-boop.github.io/daily-showcase-2026-12/',
+      url: 'https://daily-showcase-2026-12.poki-e4729b17.workers.dev/',
       description: '每日具体成果与在途主线实录工作台，09:00—24:00 每小时自动同步最新交付。',
       category: '成果展示',
       env: 'online',
       size: 'wide',
       accent: '#0284c7',
       icon: 'calendar',
-      tags: ['每日交付', '每小时同步', 'GitHub Pages']
+      tags: ['每日交付', '每小时同步', 'Cloudflare']
     },
     {
       id: 'proj-info-feeds',
       title: 'Information Feeds',
-      url: 'https://acfun233333-boop.github.io/info-feeds/',
+      url: 'https://info-feeds.poki-e4729b17.workers.dev/',
       description: '每日高质量信息源系统，聚焦关键信号提炼、行业动态追踪与业务讨论台。',
       category: '信息与洞察',
       env: 'online',
       size: 'wide',
       accent: '#ea580c',
       icon: 'rss',
-      tags: ['信息流', '每日信号', 'GitHub Pages']
+      tags: ['信息流', '每日信号', 'Cloudflare']
     },
     {
       id: 'proj-bigmoney-local',
@@ -70,7 +80,7 @@
     {
       id: 'proj-etf-tracker',
       title: '汪汪队 ETF 跟踪器',
-      url: 'https://acfun233333-boop.github.io/etf-turnover-tracker/',
+      url: 'https://etf-turnover-tracker.poki-e4729b17.workers.dev/',
       description: '直连上交所/深交所官方每日份额 — 宽基 ETF 成交额与资金异动自动追踪看板。',
       category: '投资与量化',
       env: 'online',
@@ -82,7 +92,7 @@
     {
       id: 'proj-safezone-studio',
       title: 'SafeZone Studio',
-      url: 'https://acfun233333-boop.github.io/safezone-studio/',
+      url: 'https://safezone-studio.poki-e4729b17.workers.dev/',
       description: '9:16 竖屏安全区实时检测工具，覆盖 TikTok、TikTok Shop、Reels 与 Shorts UI 叠层。',
       category: '效率工具',
       env: 'online',
@@ -106,7 +116,7 @@
     {
       id: 'proj-aigc-film',
       title: 'AIGC Film Studio',
-      url: 'https://acfun233333-boop.github.io/aigc-film-studio/',
+      url: 'https://aigc-film-studio.poki-e4729b17.workers.dev/',
       description: '以工程契约驱动的端到端 AI 影视制片流水线，串联脚本、分镜与成片生产。',
       category: 'AI 创作',
       env: 'online',
@@ -118,7 +128,7 @@
     {
       id: 'proj-weekly-showcase',
       title: '一周成果展厅',
-      url: 'https://acfun233333-boop.github.io/weekly-showcase-2026-12/',
+      url: 'https://weekly-showcase-2026-12.poki-e4729b17.workers.dev/',
       description: '12.04—12.11 阶段性复盘展厅，记录从「用 AI 干活」到「替团队造系统」的实践。',
       category: '成果展示',
       env: 'online',
@@ -301,7 +311,17 @@
         markAllDefaultsSynced();
         return cloneDefaults();
       }
-      const cleaned = list.map(sanitizeProject).filter(Boolean);
+      let migrated = false;
+      const cleaned = list.map(sanitizeProject).filter(Boolean).map((item) => {
+        const normalized = item.url.endsWith('/') ? item.url : `${item.url}/`;
+        const nextUrl = LEGACY_URL_MIGRATIONS[normalized];
+        if (nextUrl) {
+          migrated = true;
+          const nextTags = item.tags.map((t) => (t === 'GitHub Pages' ? 'Cloudflare' : t));
+          return { ...item, url: nextUrl, tags: nextTags };
+        }
+        return item;
+      });
       const syncedIds = getSyncedDefaultIds();
       const existingIds = new Set(cleaned.map((p) => p.id));
       const existingUrls = new Set(cleaned.map((p) => p.url));
@@ -311,8 +331,8 @@
         (d) => !syncedIds.has(d.id) && !existingIds.has(d.id) && !existingUrls.has(d.url)
       ).map((d) => ({ ...d, tags: [...d.tags] }));
 
-      if (unseenDefaults.length > 0) {
-        const merged = [...unseenDefaults, ...cleaned];
+      if (unseenDefaults.length > 0 || migrated) {
+        const merged = unseenDefaults.length > 0 ? [...unseenDefaults, ...cleaned] : cleaned;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
         } catch {
@@ -362,6 +382,7 @@
     if (item.env === 'tool') return '工具 / 文档';
     try {
       const host = new URL(item.url).hostname;
+      if (host.endsWith('workers.dev') || host.endsWith('pages.dev')) return 'Cloudflare';
       if (host.endsWith('github.io')) return 'GitHub Pages';
       if (host.includes('github.com')) return 'GitHub';
     } catch {
