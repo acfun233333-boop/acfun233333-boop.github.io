@@ -8,9 +8,10 @@
   <link rel="canonical" href="https://showcase-4d-2026-12.poki-e4729b17.workers.dev/" />
   <script>
     (function () {
-      var target = 'https://showcase-4d-2026-12.poki-e4729b17.workers.dev/';
-      var suffix = (window.location.search || '') + (window.location.hash || '');
-      window.location.replace(target + suffix);
+      var u = new URL('https://showcase-4d-2026-12.poki-e4729b17.workers.dev/');
+      u.search = window.location.search || '';
+      u.hash = window.location.hash || '';
+      window.location.replace(u.toString());
     })();
   </script>
   <style>

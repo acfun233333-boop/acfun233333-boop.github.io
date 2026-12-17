@@ -255,6 +255,33 @@
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   }
 
+  const FORBIDDEN_IDS = new Set(['__proto__', 'constructor', 'prototype']);
+  const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
+
+  function generateProjectId() {
+    return `proj-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  function sanitizeProjectId(rawId) {
+    const cleaned = String(rawId || '').trim().slice(0, 64);
+    if (!cleaned || FORBIDDEN_IDS.has(cleaned)) {
+      return generateProjectId();
+    }
+    return cleaned;
+  }
+
+  function ensureUniqueIds(list, reservedIds = new Set()) {
+    const seen = new Set(reservedIds);
+    return list.map((item) => {
+      let nextId = sanitizeProjectId(item.id);
+      while (seen.has(nextId) || FORBIDDEN_IDS.has(nextId)) {
+        nextId = generateProjectId();
+      }
+      seen.add(nextId);
+      return nextId === item.id ? item : { ...item, id: nextId };
+    });
+  }
+
   function sanitizeProject(raw, index = 0) {
     if (!raw || typeof raw !== 'object') return null;
     const title = String(raw.title || '').trim();
@@ -278,7 +305,7 @@
       : [];
 
     return {
-      id: String(raw.id || `proj-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`),
+      id: sanitizeProjectId(raw.id),
       title: title.slice(0, 48),
       url,
       description: String(raw.description || '').trim().slice(0, 140),
@@ -325,7 +352,7 @@
         return cloneDefaults();
       }
       let migrated = false;
-      const cleaned = list.map(sanitizeProject).filter(Boolean).map((item) => {
+      const rawCleaned = list.map(sanitizeProject).filter(Boolean).map((item) => {
         const normalized = item.url.endsWith('/') ? item.url : `${item.url}/`;
         const nextUrl = LEGACY_URL_MIGRATIONS[normalized];
         if (nextUrl) {
@@ -335,6 +362,10 @@
         }
         return item;
       });
+      const cleaned = ensureUniqueIds(rawCleaned);
+      if (cleaned.some((item, idx) => item.id !== rawCleaned[idx].id)) {
+        migrated = true;
+      }
       const syncedIds = getSyncedDefaultIds();
       const existingIds = new Set(cleaned.map((p) => p.id));
       const existingUrls = new Set(cleaned.map((p) => p.url));
@@ -345,7 +376,7 @@
       ).map((d) => ({ ...d, tags: [...d.tags] }));
 
       if (unseenDefaults.length > 0 || migrated) {
-        const merged = unseenDefaults.length > 0 ? [...unseenDefaults, ...cleaned] : cleaned;
+        const merged = unseenDefaults.length > 0 ? ensureUniqueIds([...unseenDefaults, ...cleaned]) : cleaned;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
         } catch {
@@ -917,6 +948,10 @@
 
   function handleImportFile(file) {
     if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+      showToast('导入文件过大（上限 2 MB）');
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       try {
@@ -935,12 +970,16 @@
         const mode = document.querySelector('input[name="importMode"]:checked')?.value || 'replace';
         if (mode === 'merge') {
           const existingUrls = new Set(projects.map((p) => p.url));
-          const toAdd = cleaned.filter((p) => !existingUrls.has(p.url));
+          const existingIds = new Set(projects.map((p) => p.id));
+          const toAdd = ensureUniqueIds(
+            cleaned.filter((p) => !existingUrls.has(p.url)),
+            existingIds
+          );
           projects = [...projects, ...toAdd];
           showToast(`已追加合并 ${toAdd.length} 个新入口`);
         } else {
-          projects = cleaned;
-          showToast(`已导入并替换为 ${cleaned.length} 个入口`);
+          projects = ensureUniqueIds(cleaned);
+          showToast(`已导入并替换为 ${projects.length} 个入口`);
         }
 
         saveProjects();
