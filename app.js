@@ -37,6 +37,7 @@
     'https://acfun233333-boop.github.io/safezone-studio/': 'https://safezone-studio.poki-e4729b17.workers.dev/',
     'https://acfun233333-boop.github.io/aigc-film-studio/': 'https://aigc-film-studio.poki-e4729b17.workers.dev/',
     'https://acfun233333-boop.github.io/weekly-showcase-2026-12/': 'https://weekly-showcase-2026-12.poki-e4729b17.workers.dev/',
+    'https://acfun233333-boop.github.io/showcase-4d-2026-12/': 'https://showcase-4d-2026-12.poki-e4729b17.workers.dev/',
     'https://acfun233333-boop.github.io/snowman-smash/': 'https://snowman-smash.poki-e4729b17.workers.dev/'
   };
 
@@ -52,6 +53,18 @@
       accent: '#0284c7',
       icon: 'calendar',
       tags: ['每日交付', '每小时同步', 'Cloudflare']
+    },
+    {
+      id: 'proj-showcase-4d',
+      title: '四日成果展厅',
+      url: 'https://showcase-4d-2026-12.poki-e4729b17.workers.dev/',
+      description: '每 4 天自动更新的真作品展厅，默认展示近 4 天冲刺交付，支持页内一键切换全量累计。',
+      category: '成果展示',
+      env: 'online',
+      size: 'normal',
+      accent: '#ea580c',
+      icon: 'layers',
+      tags: ['每4天更新', '近4天/全量', 'Cloudflare']
     },
     {
       id: 'proj-info-feeds',

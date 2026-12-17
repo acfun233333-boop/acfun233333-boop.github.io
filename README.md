@@ -2,16 +2,17 @@
 
 一个纯静态、零依赖的现代 Bento 风格个人项目导航页，用于统一收录近期做的线上站点与本机工作台。
 
-## 已收录入口（8 个）
+## 已收录入口（9 个）
 
-1. **每日成果展厅** — `https://acfun233333-boop.github.io/daily-showcase-2026-12/`
-2. **Information Feeds** — `https://acfun233333-boop.github.io/info-feeds/`
-3. **大富翁 · 本地工作台** — `http://127.0.0.1:5001/`
-4. **汪汪队 ETF 跟踪器** — `https://acfun233333-boop.github.io/etf-turnover-tracker/`
-5. **SafeZone Studio** — `https://acfun233333-boop.github.io/safezone-studio/`
-6. **脚本创作工作室** — `http://127.0.0.1:5088/`
-7. **AIGC Film Studio** — `https://acfun233333-boop.github.io/aigc-film-studio/`
-8. **一周成果展厅** — `https://acfun233333-boop.github.io/weekly-showcase-2026-12/`
+1. **每日成果展厅** — `https://daily-showcase-2026-12.poki-e4729b17.workers.dev/`
+2. **四日成果展厅** — `https://showcase-4d-2026-12.poki-e4729b17.workers.dev/`（每 4 天自动更新，支持近 4 天/全量切换）
+3. **Information Feeds** — `https://info-feeds.poki-e4729b17.workers.dev/`
+4. **大富翁 · 本地工作台** — `http://127.0.0.1:5001/`
+5. **汪汪队 ETF 跟踪器** — `https://etf-turnover-tracker.poki-e4729b17.workers.dev/`
+6. **SafeZone Studio** — `https://safezone-studio.poki-e4729b17.workers.dev/`
+7. **脚本创作工作室** — `http://127.0.0.1:5088/`
+8. **AIGC Film Studio** — `https://aigc-film-studio.poki-e4729b17.workers.dev/`
+9. **一周成果展厅** — `https://weekly-showcase-2026-12.poki-e4729b17.workers.dev/`
 
 ## 主要功能
 
