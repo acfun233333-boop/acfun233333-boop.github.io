@@ -1,5 +1,5 @@
 # ZACH Gaming Calculators & Browser Games Hub
-> Directory of 10 free, zero-login browser calculators, walkthroughs, and HTML5 mini-games hosted on GitHub Pages.
+> Directory of 11 free, zero-login browser calculators, walkthroughs, and HTML5 mini-games hosted on GitHub Pages.
 
 ## Live Tools & Games
 - Minecraft 1.21+ Anvil & Mace Order Calculator: https://acfun233333-boop.github.io/minecraft-anvil-order/ (llms.txt: https://acfun233333-boop.github.io/minecraft-anvil-order/llms.txt)
@@ -12,6 +12,7 @@
 - Roblox 30% Tax, PLS DONATE & 2026 DevEx ($0.0038) Calculator: https://acfun233333-boop.github.io/robux-tax-calculator/ (llms.txt: https://acfun233333-boop.github.io/robux-tax-calculator/llms.txt)
 - Minecraft 1.21+ 3D Nether Portal & Ice Highway Calculator: https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/ (llms.txt: https://acfun233333-boop.github.io/minecraft-nether-portal-calculator/llms.txt)
 - Minecraft 1.21+ Pixel Circle, Oval & 3D Dome Generator: https://acfun233333-boop.github.io/minecraft-circle-generator/ (llms.txt: https://acfun233333-boop.github.io/minecraft-circle-generator/llms.txt)
+- Minecraft 1.21+ XP Level & Mending Repair Calculator: https://acfun233333-boop.github.io/minecraft-xp-calculator/ (llms.txt: https://acfun233333-boop.github.io/minecraft-xp-calculator/llms.txt)
 
 ## Official Channels
 - YouTube Tutorials & Shorts: https://www.youtube.com/channel/UCQsOxwZiutK7XZDZH1ahN2w
