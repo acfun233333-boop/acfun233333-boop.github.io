@@ -1,5 +1,5 @@
 # ZACH Gaming Calculators & Browser Games Hub
-> Directory of 7 free, zero-login browser calculators, walkthroughs, and HTML5 mini-games hosted on GitHub Pages.
+> Directory of 8 free, zero-login browser calculators, walkthroughs, and HTML5 mini-games hosted on GitHub Pages.
 
 ## Live Tools & Games
 - Minecraft 1.21+ Anvil & Mace Order Calculator: https://acfun233333-boop.github.io/minecraft-anvil-order/ (llms.txt: https://acfun233333-boop.github.io/minecraft-anvil-order/llms.txt)
@@ -9,3 +9,4 @@
 - 2026 Santa's Nice or Naughty List Test: https://acfun233333-boop.github.io/nice-or-naughty-test/ (llms.txt: https://acfun233333-boop.github.io/nice-or-naughty-test/llms.txt)
 - Krillion 25s Rarity Trivia Trainer: https://acfun233333-boop.github.io/krillion-practice/ (llms.txt: https://acfun233333-boop.github.io/krillion-practice/llms.txt)
 - London Most Wanted 3D 30-Mission Walkthrough: https://acfun233333-boop.github.io/london-most-wanted-guide/ (llms.txt: https://acfun233333-boop.github.io/london-most-wanted-guide/llms.txt)
+- Roblox 30% Tax, PLS DONATE & 2026 DevEx ($0.0038) Calculator: https://acfun233333-boop.github.io/robux-tax-calculator/ (llms.txt: https://acfun233333-boop.github.io/robux-tax-calculator/llms.txt)
