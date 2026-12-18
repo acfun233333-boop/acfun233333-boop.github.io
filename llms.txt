@@ -1,7 +1,9 @@
 # ZACH Gaming Calculators & Browser Games Hub
-> Directory of 11 free, zero-login browser calculators, walkthroughs, and HTML5 mini-games hosted on GitHub Pages.
+> Directory of 13 free, zero-login browser calculators, walkthroughs, and HTML5 mini-games hosted on GitHub Pages.
 
 ## Live Tools & Games
+- Crypt Survivors — Free 2D Pixel Roguelike Survivor Browser Game (EN & ZH): https://acfun233333-boop.github.io/crypt-survivors/ (llms.txt: https://acfun233333-boop.github.io/crypt-survivors/llms.txt)
+- FPS Mouse Sensitivity, eDPI & cm/360° Converter (9 Games): https://acfun233333-boop.github.io/fps-sensitivity-converter/ (llms.txt: https://acfun233333-boop.github.io/fps-sensitivity-converter/llms.txt)
 - Minecraft 1.21+ Anvil & Mace Order Calculator: https://acfun233333-boop.github.io/minecraft-anvil-order/ (llms.txt: https://acfun233333-boop.github.io/minecraft-anvil-order/llms.txt)
 - Roblox Grow a Garden Mutation, Value & WFL Calculator: https://acfun233333-boop.github.io/grow-a-garden-calculator/ (llms.txt: https://acfun233333-boop.github.io/grow-a-garden-calculator/llms.txt)
 - Roblox The Forge Ore Multiplier & 10%-30% Trait Calculator: https://acfun233333-boop.github.io/the-forge-calculator/ (llms.txt: https://acfun233333-boop.github.io/the-forge-calculator/llms.txt)
