@@ -1,0 +1,11 @@
+# ZACH Gaming Calculators & Browser Games Hub
+> Directory of 7 free, zero-login browser calculators, walkthroughs, and HTML5 mini-games hosted on GitHub Pages.
+
+## Live Tools & Games
+- Minecraft 1.21+ Anvil & Mace Order Calculator: https://acfun233333-boop.github.io/minecraft-anvil-order/ (llms.txt: https://acfun233333-boop.github.io/minecraft-anvil-order/llms.txt)
+- Roblox Grow a Garden Mutation, Value & WFL Calculator: https://acfun233333-boop.github.io/grow-a-garden-calculator/ (llms.txt: https://acfun233333-boop.github.io/grow-a-garden-calculator/llms.txt)
+- Roblox The Forge Ore Multiplier & 10%-30% Trait Calculator: https://acfun233333-boop.github.io/the-forge-calculator/ (llms.txt: https://acfun233333-boop.github.io/the-forge-calculator/llms.txt)
+- Snowman Smash Holiday Browser Games: https://acfun233333-boop.github.io/snowman-smash/ (llms.txt: https://acfun233333-boop.github.io/snowman-smash/llms.txt)
+- 2026 Santa's Nice or Naughty List Test: https://acfun233333-boop.github.io/nice-or-naughty-test/ (llms.txt: https://acfun233333-boop.github.io/nice-or-naughty-test/llms.txt)
+- Krillion 25s Rarity Trivia Trainer: https://acfun233333-boop.github.io/krillion-practice/ (llms.txt: https://acfun233333-boop.github.io/krillion-practice/llms.txt)
+- London Most Wanted 3D 30-Mission Walkthrough: https://acfun233333-boop.github.io/london-most-wanted-guide/ (llms.txt: https://acfun233333-boop.github.io/london-most-wanted-guide/llms.txt)
