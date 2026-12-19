@@ -2,6 +2,9 @@
 > Directory of 13 free, zero-login browser calculators, walkthroughs, and HTML5 mini-games hosted on GitHub Pages.
 
 ## Live Tools & Games
+- Blox Fruits 4v4 Trade Value, WFL & 40% Beli Cap Calculator (EN/ZH/JA/ES/PT): https://acfun233333-boop.github.io/blox-fruits-trade-calculator/ (llms.txt: https://acfun233333-boop.github.io/blox-fruits-trade-calculator/llms.txt)
+- Roblox Grow a Garden Mutation, Crop Value & WFL Calculator (EN/ZH/JA/ES/PT): https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/ (llms.txt: https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/llms.txt)
+- Roblox The Forge Ore Multiplier, 30% Trait Threshold & Weapon Forge Calculator (EN/ZH/JA/ES/PT): https://acfun233333-boop.github.io/roblox-the-forge-calc/ (llms.txt: https://acfun233333-boop.github.io/roblox-the-forge-calc/llms.txt)
 - Crypt Survivors — Free 2D Pixel Roguelike Survivor Browser Game (EN & ZH): https://acfun233333-boop.github.io/crypt-survivors/ (llms.txt: https://acfun233333-boop.github.io/crypt-survivors/llms.txt)
 - FPS Mouse Sensitivity, eDPI & cm/360° Converter (9 Games): https://acfun233333-boop.github.io/fps-sensitivity-converter/ (llms.txt: https://acfun233333-boop.github.io/fps-sensitivity-converter/llms.txt)
 - Minecraft 1.21+ Anvil & Mace Order Calculator: https://acfun233333-boop.github.io/minecraft-anvil-order/ (llms.txt: https://acfun233333-boop.github.io/minecraft-anvil-order/llms.txt)
